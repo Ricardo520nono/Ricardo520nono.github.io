@@ -112,6 +112,7 @@
   .pub-list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
   .pub { display: grid; grid-template-columns: 340px minmax(0,1fr); gap: 24px; align-items: center; padding: 18px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
   @media (min-width: 641px) { .pub { margin-left: -18px; padding-left: 17px; } }
+  @media (min-width: 921px) { .pub-wide { grid-template-columns: 480px minmax(0,1fr); } }
   .pub-media { display: block; width: 100%; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; transition: border-color .15s; }
   .pub-media:hover { border-color: var(--accent); }
   .pub-media img { display: block; width: 100%; height: auto; }
@@ -418,7 +419,7 @@
           </div>
         </div>
       </li>
-      <li class="pub">
+      <li class="pub pub-wide">
         <button class="pub-media" type="button" data-open="robocoach-dlg" aria-label="Enlarge the RoboCoach framework figure"><img src="assets/pubs/robocoach-teaser-thumb.jpg?v=2" alt="RoboCoach framework: an LLM agent turns a task specification into training proposals, runs them, and revises them from multimodal physical feedback stored in a tree-structured memory" width="720" height="257" loading="lazy"></button>
         <div>
           <div class="pub-meta"><span class="tag" data-en="Collaboration" data-zh="合作">Collaboration</span><span class="pub-venue" data-en="Under Review" data-zh="在投">Under Review</span></div>
