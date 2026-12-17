@@ -115,8 +115,9 @@
   .pub-media { display: block; width: 100%; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; cursor: zoom-in; transition: border-color .15s; }
   .pub-media:hover { border-color: var(--accent); }
   .pub-media img { display: block; width: 100%; height: auto; }
-  .venue { display: table; margin: 9px 0 8px 9px; padding: 4px 10px; border-radius: 6px; background: #b8500f; color: #fff; font: 600 12.5px/16px Inter, sans-serif; letter-spacing: .1px; white-space: nowrap; }
-  .venue-pre { background: #efe8dc; color: #5b5248; }
+  .pub { position: relative; padding-top: 44px; }
+  .venue { position: absolute; top: -1px; left: -1px; padding: 5px 16px 6px 17px; border-radius: 16px 0 12px 0; background: #b8500f; color: #fff; font: 600 13px/17px Inter, sans-serif; letter-spacing: .1px; white-space: nowrap; }
+  .venue-pre { background: var(--line); color: var(--ink-2); }
   .pub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; }
   .pub-meta .tag { margin-top: 0; }
   .pub-score { font-size: 13.5px; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
@@ -260,7 +261,7 @@
     .edu-when { text-align: left; white-space: normal; }
     .edu-when span { display: inline; }
     .edu-when span::before { content: " · "; }
-    .pub { grid-template-columns: 1fr; gap: 14px; padding: 16px; }
+    .pub { grid-template-columns: 1fr; gap: 14px; padding: 42px 16px 16px; }
     .dlg-cert { padding: 20px 14px 14px; }
     .news-item { grid-template-columns: auto auto minmax(0,1fr); column-gap: 10px; font-size: 15px; }
     .news-item p { grid-column: 1 / -1; grid-row: 2; margin-top: 6px; }
@@ -370,7 +371,8 @@
     <p class="team-lead" data-en="See all my publications on <a href='https://scholar.google.com/citations?user=Qw0Fh0EAAAAJ' target='_blank' rel='noopener'>Google Scholar<svg viewBox='0 0 12 12' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M3.500 8.500 8.500 3.500M4.500 3.500h4v4'/></svg></a>." data-zh="完整论文列表见 <a href='https://scholar.google.com/citations?user=Qw0Fh0EAAAAJ' target='_blank' rel='noopener'>Google Scholar<svg viewBox='0 0 12 12' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M3.500 8.500 8.500 3.500M4.500 3.500h4v4'/></svg></a>。">See all my publications on <a href='https://scholar.google.com/citations?user=Qw0Fh0EAAAAJ' target='_blank' rel='noopener'>Google Scholar<svg viewBox='0 0 12 12' aria-hidden='true'><path fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M3.500 8.500 8.500 3.500M4.500 3.500h4v4'/></svg></a>.</p>
     <ul class="pub-list">
       <li class="pub">
-        <button class="pub-media" type="button" data-open="worldecho-dlg" aria-label="Enlarge the WorldEcho teaser figure"><span class="venue">ICLR 2027</span><img src="assets/pubs/worldecho-teaser-thumb.jpg" alt="Teaser figure: WorldEcho diagnoses action following in world models, WorldSync improves it, and policy improvement validates it" width="720" height="376" loading="lazy"></button>
+        <span class="venue">ICLR 2027</span>
+        <button class="pub-media" type="button" data-open="worldecho-dlg" aria-label="Enlarge the WorldEcho teaser figure"><img src="assets/pubs/worldecho-teaser-thumb.jpg" alt="Teaser figure: WorldEcho diagnoses action following in world models, WorldSync improves it, and policy improvement validates it" width="720" height="376" loading="lazy"></button>
         <div>
           <div class="pub-meta"><span class="tag" data-en="Core Contributor" data-zh="核心贡献">Core Contributor</span><span class="pub-score" data-en="Ratings: 4/4/3" data-zh="评分：4/4/3">Ratings: 4/4/3</span><span class="rank" data-en="Top 0.7%" data-zh="前 0.7%">Top 0.7%</span></div>
           <h3 class="pub-title">Do Robotic World Models Really Follow Actions? Diagnosing and Aligning Action-Conditioned Generation for Policy Learning</h3>
@@ -384,7 +386,8 @@
         </div>
       </li>
       <li class="pub">
-        <button class="pub-media" type="button" data-open="roboexam-dlg" aria-label="Enlarge the RoboExam teaser figure"><span class="venue venue-pre">arXiv 2026</span><img src="assets/pubs/roboexam-teaser-thumb.jpg" alt="RoboExam task coverage: 24 manipulation tasks grouped by six capability tags" width="720" height="388" loading="lazy"></button>
+        <span class="venue venue-pre">arXiv 2026</span>
+        <button class="pub-media" type="button" data-open="roboexam-dlg" aria-label="Enlarge the RoboExam teaser figure"><img src="assets/pubs/roboexam-teaser-thumb.jpg" alt="RoboExam task coverage: 24 manipulation tasks grouped by six capability tags" width="720" height="388" loading="lazy"></button>
         <div>
           <div class="pub-meta"><span class="tag" data-en="Co-First" data-zh="共同一作">Co-First</span><span class="pub-score" data-en="Under Review" data-zh="在投">Under Review</span></div>
           <h3 class="pub-title">RoboExam: A Shared-Task Benchmark for Robotic Components and Systems</h3>
@@ -397,7 +400,8 @@
         </div>
       </li>
       <li class="pub">
-        <button class="pub-media" type="button" data-open="remap-dlg" aria-label="Enlarge the ReMAP overview figure"><span class="venue">ICLR 2027</span><img src="assets/pubs/remap-overview-thumb.jpg" alt="Overview of ReMAP: global memory formation and local memory formation feeding the token sequence" width="720" height="405" loading="lazy"></button>
+        <span class="venue">ICLR 2027</span>
+        <button class="pub-media" type="button" data-open="remap-dlg" aria-label="Enlarge the ReMAP overview figure"><img src="assets/pubs/remap-overview-thumb.jpg" alt="Overview of ReMAP: global memory formation and local memory formation feeding the token sequence" width="720" height="405" loading="lazy"></button>
         <div>
           <div class="pub-meta"><span class="tag" data-en="Collaboration" data-zh="合作">Collaboration</span></div>
           <h3 class="pub-title">ReMAP: Restoring the Perceptual Cycle with Reasoning-Time Latent Visual Memory</h3>
@@ -409,7 +413,8 @@
         </div>
       </li>
       <li class="pub">
-        <button class="pub-media" type="button" data-open="safedojo-dlg" aria-label="Enlarge the SafeDojo teaser figure"><span class="venue">CoRL 2026</span><img src="assets/pubs/safedojo-teaser-thumb.jpg" alt="SafeDojo overview: a VLA policy rolls out actions, a world model scores reward and cost on imagined futures, and safe GRPO updates the policy" width="720" height="415" loading="lazy"></button>
+        <span class="venue">CoRL 2026</span>
+        <button class="pub-media" type="button" data-open="safedojo-dlg" aria-label="Enlarge the SafeDojo teaser figure"><img src="assets/pubs/safedojo-teaser-thumb.jpg" alt="SafeDojo overview: a VLA policy rolls out actions, a world model scores reward and cost on imagined futures, and safe GRPO updates the policy" width="720" height="415" loading="lazy"></button>
         <div>
           <div class="pub-meta"><span class="tag" data-en="Collaboration" data-zh="合作">Collaboration</span></div>
           <h3 class="pub-title">SafeDojo: Safe Reinforcement Learning for VLA via Interactive World Model</h3>
@@ -421,7 +426,8 @@
         </div>
       </li>
       <li class="pub">
-        <button class="pub-media" type="button" data-open="robocoach-dlg" aria-label="Enlarge the RoboCoach framework figure"><span class="venue venue-pre">arXiv 2026</span><img src="assets/pubs/robocoach-teaser-thumb.jpg?v=3" alt="RoboCoach framework: an LLM agent turns a task specification into training proposals, runs them, and revises them from multimodal physical feedback stored in a tree-structured memory" width="720" height="454" loading="lazy"></button>
+        <span class="venue venue-pre">arXiv 2026</span>
+        <button class="pub-media" type="button" data-open="robocoach-dlg" aria-label="Enlarge the RoboCoach framework figure"><img src="assets/pubs/robocoach-teaser-thumb.jpg?v=3" alt="RoboCoach framework: an LLM agent turns a task specification into training proposals, runs them, and revises them from multimodal physical feedback stored in a tree-structured memory" width="720" height="454" loading="lazy"></button>
         <div>
           <div class="pub-meta"><span class="tag" data-en="Collaboration" data-zh="合作">Collaboration</span><span class="pub-score" data-en="Under Review" data-zh="在投">Under Review</span></div>
           <h3 class="pub-title">From Digital to Physical: Digital Agents as Autonomous Coaches for Physical Intelligence</h3>
