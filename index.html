@@ -195,9 +195,9 @@
   .mate-sub { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.45; color: var(--ink-3); }
 
   /* ---------- hero ---------- */
-  .hero { display: grid; grid-template-columns: 340px 1fr; gap: 48px; padding: 28px 0 8px; align-items: start; }
-  .left { position: sticky; top: 92px; }
-  .photo { position: relative; width: 308px; max-width: 100%; margin: 0 0 20px -7px; padding: 6px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .hero { display: grid; grid-template-columns: 340px 1fr; column-gap: 48px; row-gap: 32px; padding: 28px 0 8px; align-items: start; }
+  .left { position: static; }
+  .photo { position: relative; width: 288px; max-width: 100%; margin: 0 0 18px -7px; padding: 6px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
   .photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 9px; }
   .photo .bubble { position: absolute; left: 16px; top: 16px; background: var(--bubble-bg); color: var(--bubble-ink); border: 1px solid var(--bubble-border); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 6px 12px; border-radius: 10px; font-weight: 600; font-size: 13px; box-shadow: 0 4px 14px rgba(15, 36, 77, .12); white-space: nowrap; animation: pop .6s cubic-bezier(.2,1.4,.4,1) .2s both; }
   .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out 1s infinite; }
@@ -205,20 +205,22 @@
   @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.9) } to { opacity: 1; transform: none } }
   .name { font: 600 36px/1.15 "Source Serif 4", serif; letter-spacing: -.3px; margin: 0 0 6px; }
   .name span { font: 500 .6em/1 "Noto Serif SC", serif; color: var(--ink-3); letter-spacing: .06em; margin-left: 6px; }
-  .status-line { font-size: 12.5px; color: var(--ink-3); margin: 0 0 16px; display: flex; align-items: center; gap: 6px; }
+  .status-line { font-size: 12.5px; color: var(--ink-3); margin: 0 0 14px; display: flex; align-items: center; gap: 6px; }
 
-  .tags { display: grid; grid-template-columns: repeat(3, max-content); justify-content: start; gap: 6px 18px; color: var(--ink-2); font-size: 13.5px; font-weight: 500; margin-bottom: 20px; }
+  .tags { display: grid; grid-template-columns: repeat(3, max-content); justify-content: start; gap: 6px 18px; color: var(--ink-2); font-size: 13.5px; font-weight: 500; margin-bottom: 18px; }
   .tags span::before { content: "•"; color: var(--accent); margin-right: 6px; }
 
-  .socials { display: flex; gap: 10px; margin-bottom: 20px; }
+  .socials { display: flex; gap: 10px; margin-bottom: 0; }
   .socials a, .socials button { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); color: var(--ink-2); transition: all .15s; cursor: pointer; position: relative; padding: 0; }
   .socials svg { width: 17px; height: 17px; }
   .socials a:hover, .socials button:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
   [data-tip]:hover::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--dark-btn); color: var(--dark-btn-ink); font: 500 11.5px Inter, sans-serif; padding: 4px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
 
-  .seek { overflow: hidden; margin: 0 -18px 18px; }
-  .seek-row { padding: 16px 17px; }
-  .seek-row.primary { background: var(--accent-soft); border-bottom: 1px solid var(--line); }
+  .seek { grid-column: 1 / -1; overflow: hidden; margin: 0; display: grid; grid-template-columns: 1fr 1fr; border-radius: 16px; }
+  @media (min-width: 641px) { .seek { margin-left: -18px; } }
+  .seek-row { padding: 18px 24px; }
+  .seek-row.primary { background: var(--accent-soft); border-right: 1px solid var(--line); }
+  @media (min-width: 641px) { .seek-row.primary { padding-left: 17px; } }
   .seek-t { font-size: 15px; font-weight: 600; line-height: 1.35; letter-spacing: -.1px; margin: 0 0 6px; }
   .seek-t em { font-style: normal; color: var(--accent); }
   .seek-d { font-size: 13.5px; line-height: 1.65; color: var(--ink-2); margin: 0; text-wrap: pretty; }
@@ -229,9 +231,10 @@
   .about p { margin: 0 0 16px; text-wrap: pretty; }
   .about p:last-child { margin: 0; }
   @media (min-width: 921px) {
-    .about { display: flex; flex-direction: column; justify-content: flex-start; gap: 18px; padding: 0; margin-top: -6px; }
+    .hero main { align-self: stretch; display: flex; }
+    .about { display: flex; flex-direction: column; justify-content: space-between; padding: 0 0 4px; margin-top: -6px; }
     .about h2, .about p { margin: 0; }
-    html[lang^="zh"] .about { gap: 16px; }
+    html[lang^="zh"] .about { justify-content: flex-start; gap: 16px; }
   }
   .about strong { color: var(--ink); font-weight: 600; }
   .about a { color: var(--ink); font-weight: 600; transition: color .2s; }
@@ -280,7 +283,8 @@
     .news-item { grid-template-columns: auto auto minmax(0,1fr); column-gap: 10px; font-size: 15px; }
     .news-item p { grid-column: 1 / -1; grid-row: 2; margin-top: 6px; }
     .news-links { grid-column: 3; grid-row: 1; justify-self: end; padding-left: 0; }
-    .seek { margin: 0 -16px 18px; border-radius: 0; border-width: 1px 0; }
+    .seek { margin: 0 -16px; border-radius: 0; border-width: 1px 0; grid-template-columns: 1fr; }
+    .seek-row.primary { border-right: 0; border-bottom: 1px solid var(--line); }
     .seek-row { padding: 16px; }
     .wrap { padding: 0 16px; }
   }
@@ -330,17 +334,6 @@
         <button data-open="mail-dlg" data-tip="Email" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
         <button data-open="wechat-dlg" data-tip="WeChat" aria-label="WeChat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.1 3.5C4.9 3.5 1.5 6.3 1.5 9.8c0 2 1.1 3.8 2.9 5l-.7 2.2 2.6-1.4c.9.3 1.8.4 2.8.4h.5a5.6 5.6 0 0 1-.2-1.5c0-3.3 3.2-6 7.2-6h.5c-.7-2.9-3.9-5-8-5Zm-2.6 3.3a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm5.2 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/><path d="M22.5 14.5c0-2.9-2.9-5.2-6.3-5.2s-6.3 2.3-6.3 5.2 2.9 5.2 6.3 5.2c.7 0 1.4-.1 2.1-.3l2 1.1-.5-1.8c1.6-1 2.7-2.5 2.7-4.2Zm-8.4-1a.8.8 0 1 1 0 1.7.8.8 0 0 1 0-1.7Zm4.2 0a.8.8 0 1 1 0 1.7.8.8 0 0 1 0-1.7Z"/></svg></button>
       </div>
-
-      <div class="card seek">
-        <div class="seek-row primary">
-          <h2 class="seek-t" data-en="Seeking a CS Ph.D. · <em>Fall 2028</em>" data-zh="正在申请 CS 博士 · <em>2028 Fall</em>">Seeking a CS Ph.D. · <em>Fall 2028</em></h2>
-          <p class="seek-d" data-en="If you have any opportunities or advice,<br>I'd love to hear from you." data-zh="如果你有合适的机会或任何建议，欢迎联系我。">If you have any opportunities or advice,<br>I'd love to hear from you.</p>
-        </div>
-        <div class="seek-row">
-          <h2 class="seek-t" data-en="Open to chats &amp; collaborations" data-zh="欢迎交流与合作">Open to chats &amp; collaborations</h2>
-          <p class="seek-d" data-en="Happy to talk about anything or build something together. Feel free to reach out." data-zh="想聊聊，或想一起做点什么，都欢迎随时找我。">Happy to talk about anything or build something together. Feel free to reach out.</p>
-        </div>
-      </div>
     </aside>
 
     <!-- RIGHT -->
@@ -352,6 +345,17 @@
         <p data-en="My research interests include Agentic AI, Embodied AI, World Models, 3D Vision, and FinTech." data-zh="我的研究兴趣包括 Agentic AI、Embodied AI、World Model、3D Vision 和 FinTech。">My research interests include Agentic AI, Embodied AI, World Models, 3D Vision, and FinTech.</p>
       </div>
     </main>
+
+    <div class="card seek">
+      <div class="seek-row primary">
+        <h2 class="seek-t" data-en="Seeking a CS Ph.D. · <em>Fall 2028</em>" data-zh="正在申请 CS 博士 · <em>2028 Fall</em>">Seeking a CS Ph.D. · <em>Fall 2028</em></h2>
+        <p class="seek-d" data-en="If you have any opportunities or advice, I'd love to hear from you." data-zh="如果你有合适的机会或任何建议，欢迎联系我。">If you have any opportunities or advice, I'd love to hear from you.</p>
+      </div>
+      <div class="seek-row">
+        <h2 class="seek-t" data-en="Open to chats &amp; collaborations" data-zh="欢迎交流与合作">Open to chats &amp; collaborations</h2>
+        <p class="seek-d" data-en="Happy to talk about anything or build something together. Feel free to reach out." data-zh="想聊聊，或想一起做点什么，都欢迎随时找我。">Happy to talk about anything or build something together. Feel free to reach out.</p>
+      </div>
+    </div>
   </section>
 
   <section class="block" id="news">
